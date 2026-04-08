@@ -135,7 +135,7 @@ num2str(xconf_enum *p, int num, gchar *defval)
 }
 
 
-void resolve_atoms()
+void resolve_atoms(void)
 {
     ENTER;
 
@@ -187,13 +187,13 @@ void resolve_atoms()
 }
 
 
-void fb_init()
+void fb_init(void)
 {
     resolve_atoms();
     icon_theme = gtk_icon_theme_get_default();
 }
 
-void fb_free()
+void fb_free(void)
 {
     // MUST NOT be ref'd or unref'd
     // g_object_unref(icon_theme);
@@ -382,7 +382,7 @@ get_textproperty(Window win, Atom atom)
 
 
 guint
-get_net_number_of_desktops()
+get_net_number_of_desktops(void)
 {
     guint desknum;
     guint32 *data;
@@ -400,7 +400,7 @@ get_net_number_of_desktops()
 
 
 guint
-get_net_current_desktop ()
+get_net_current_desktop (void)
 {
     guint desk;
     guint32 *data;

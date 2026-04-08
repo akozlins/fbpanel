@@ -139,7 +139,7 @@ fb_bg_init (FbBg *bg)
 
 
 FbBg *
-fb_bg_new()
+fb_bg_new(void)
 {
     ENTER;
     RET(g_object_new (FB_TYPE_BG, NULL));

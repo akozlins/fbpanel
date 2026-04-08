@@ -40,7 +40,7 @@ typedef struct _panel
     GtkWidget *menu;              /* context menu */
     GtkRequisition requisition;
     GtkWidget *(*my_box_new) (gboolean, gint);
-    GtkWidget *(*my_separator_new) ();
+    GtkWidget *(*my_separator_new) (void);
 
     FbBg *bg;
     int alpha;

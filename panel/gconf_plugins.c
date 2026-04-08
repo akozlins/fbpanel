@@ -56,7 +56,7 @@ tree_selection_changed_cb(GtkTreeSelection *selection, gpointer data)
 }
 
 static GtkWidget *
-mk_view()
+mk_view(void)
 {
     GtkCellRenderer *renderer;
     GtkTreeViewColumn *column;
@@ -76,7 +76,7 @@ mk_view()
 }
 
 GtkWidget *
-mk_buttons()
+mk_buttons(void)
 {
     GtkWidget *bm, *b, *w;
 

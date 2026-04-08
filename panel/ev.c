@@ -183,7 +183,7 @@ fb_ev_init (FbEv *ev)
 
 
 FbEv *
-fb_ev_new()
+fb_ev_new(void)
 {
     return  g_object_new (FB_TYPE_EV, NULL);
 }

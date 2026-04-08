@@ -462,7 +462,7 @@ ah_stop(panel *p)
  *         panel creation                           *
  ****************************************************/
 void
-about()
+about(void)
 {
     gchar *authors[] = { "Anatoly Asviyan <aanatoly@users.sf.net>", NULL };
 
@@ -822,7 +822,7 @@ panel_stop(panel *p)
 }
 
 void
-usage()
+usage(void)
 {
     ENTER;
     printf("fbpanel %s - lightweight GTK2+ panel for UNIX desktops\n", version);
@@ -909,18 +909,18 @@ do_argv(int argc, char *argv[])
     }
 }
 
-gchar *panel_get_profile()
+gchar *panel_get_profile(void)
 {
     return profile;
 }
 
-gchar *panel_get_profile_file()
+gchar *panel_get_profile_file(void)
 {
     return profile_file;
 }
 
 static void
-ensure_profile()
+ensure_profile(void)
 {
     gchar *cmd;
 
