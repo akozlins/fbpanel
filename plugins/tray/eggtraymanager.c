@@ -163,11 +163,11 @@ static void
 egg_tray_manager_finalize (GObject *object)
 {
   EggTrayManager *manager;
-  
+
   manager = EGG_TRAY_MANAGER (object);
 
   egg_tray_manager_unmanage (manager);
-  
+
   G_OBJECT_CLASS (parent_class)->finalize (object);
 }
 
@@ -193,7 +193,7 @@ egg_tray_manager_plug_removed (GtkSocket       *socket,
     g_hash_table_remove (manager->socket_table, GINT_TO_POINTER (*window));
     g_object_set_data (G_OBJECT (socket), "egg-tray-child-window",
         NULL);
-  
+
     g_signal_emit (manager, manager_signals[TRAY_ICON_REMOVED], 0, socket);
 
     /* This destroys the socket. */
@@ -251,7 +251,7 @@ egg_tray_manager_handle_dock_request(EggTrayManager *manager,
     gtk_widget_set_app_paintable (socket, TRUE);
     gtk_widget_set_double_buffered (socket, FALSE);
     gtk_widget_add_events (socket, GDK_EXPOSURE_MASK);
-    
+
     g_signal_connect (socket, "realize",
           G_CALLBACK (egg_tray_manager_make_socket_transparent), NULL);
     g_signal_connect (socket, "expose_event",
@@ -276,7 +276,7 @@ egg_tray_manager_handle_dock_request(EggTrayManager *manager,
     if (GTK_IS_WINDOW(gtk_widget_get_toplevel(GTK_WIDGET(socket)))) {
         GtkRequisition req;
         XWindowAttributes wa;
-        
+
         DBG("socket has window. going on\n");
         gtk_socket_add_id(GTK_SOCKET (socket), xevent->data.l[2]);
         g_signal_connect(socket, "plug_removed",
@@ -294,7 +294,7 @@ egg_tray_manager_handle_dock_request(EggTrayManager *manager,
         gtk_widget_size_request(socket, &req);
         RET();
     }
-error:    
+error:
     DBG("socket has NO window. destroy it\n");
     g_signal_emit(manager, manager_signals[TRAY_ICON_REMOVED], 0,
         socket);
@@ -315,7 +315,7 @@ egg_tray_manager_handle_message_data (EggTrayManager       *manager,
 {
   GList *p;
   int len;
-  
+
   /* Try to see if we can find the
    * pending message in the list
    */
@@ -395,9 +395,9 @@ egg_tray_manager_handle_cancel_message (EggTrayManager       *manager,
                                         XClientMessageEvent  *xevent)
 {
   GtkSocket *socket;
-  
+
   socket = g_hash_table_lookup (manager->socket_table, GINT_TO_POINTER (xevent->window));
-  
+
   if (socket)
     {
       g_signal_emit (manager, manager_signals[MESSAGE_CANCELLED], 0,
@@ -452,7 +452,7 @@ egg_tray_manager_window_filter (GdkXEvent *xev, GdkEvent *event, gpointer data)
       g_signal_emit (manager, manager_signals[LOST_SELECTION], 0);
       egg_tray_manager_unmanage (manager);
     }
-  
+
   return GDK_FILTER_CONTINUE;
 }
 
@@ -470,17 +470,17 @@ egg_tray_manager_unmanage (EggTrayManager *manager)
   g_assert (GTK_IS_INVISIBLE (invisible));
   g_assert (GTK_WIDGET_REALIZED (invisible));
   g_assert (GDK_IS_WINDOW (invisible->window));
-  
+
   display = GDK_WINDOW_XDISPLAY (invisible->window);
-  
+
   if (XGetSelectionOwner (display, manager->selection_atom) ==
       GDK_WINDOW_XWINDOW (invisible->window))
     {
-      timestamp = gdk_x11_get_server_time (invisible->window);      
+      timestamp = gdk_x11_get_server_time (invisible->window);
       XSetSelectionOwner (display, manager->selection_atom, None, timestamp);
     }
 
-  gdk_window_remove_filter (invisible->window, egg_tray_manager_window_filter, manager);  
+  gdk_window_remove_filter (invisible->window, egg_tray_manager_window_filter, manager);
 
   manager->invisible = NULL; /* prior to destroy for reentrancy paranoia */
   gtk_widget_destroy (invisible);
@@ -494,7 +494,7 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
   char *selection_atom_name;
   guint32 timestamp;
   GdkScreen *screen;
-  
+
   g_return_val_if_fail (EGG_IS_TRAY_MANAGER (manager), FALSE);
   g_return_val_if_fail (manager->screen == NULL, FALSE);
 
@@ -507,10 +507,10 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
 #endif
   screen = gdk_display_get_screen (gdk_x11_lookup_xdisplay (DisplayOfScreen (xscreen)),
                                    XScreenNumberOfScreen (xscreen));
-  
+
   invisible = gtk_invisible_new_for_screen (screen);
   gtk_widget_realize (invisible);
-  
+
   gtk_widget_add_events (invisible, GDK_PROPERTY_CHANGE_MASK | GDK_STRUCTURE_MASK);
 
   selection_atom_name = g_strdup_printf ("_NET_SYSTEM_TRAY_S%d",
@@ -518,7 +518,7 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
   manager->selection_atom = XInternAtom (DisplayOfScreen (xscreen), selection_atom_name, False);
 
   g_free (selection_atom_name);
-  
+
   timestamp = gdk_x11_get_server_time (invisible->window);
   XSetSelectionOwner (DisplayOfScreen (xscreen), manager->selection_atom,
                       GDK_WINDOW_XWINDOW (invisible->window), timestamp);
@@ -546,7 +546,7 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
 
       manager->invisible = invisible;
       g_object_ref (G_OBJECT (manager->invisible));
-      
+
       manager->opcode_atom = XInternAtom (DisplayOfScreen (xscreen),
                                           "_NET_SYSTEM_TRAY_OPCODE",
                                           False);
@@ -562,7 +562,7 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
   else
     {
       gtk_widget_destroy (invisible);
- 
+
       return FALSE;
     }
 }
@@ -574,7 +574,7 @@ egg_tray_manager_manage_screen (EggTrayManager *manager,
   g_return_val_if_fail (GDK_IS_SCREEN (screen), FALSE);
   g_return_val_if_fail (manager->screen == NULL, FALSE);
 
-  return egg_tray_manager_manage_xscreen (manager, 
+  return egg_tray_manager_manage_xscreen (manager,
                                           GDK_SCREEN_XSCREEN (screen));
 }
 
@@ -615,16 +615,16 @@ egg_tray_manager_get_child_title (EggTrayManager *manager,
   gulong nitems;
   gulong bytes_after;
   guchar *tmp = NULL;
-  
+
   g_return_val_if_fail (EGG_IS_TRAY_MANAGER (manager), NULL);
   g_return_val_if_fail (GTK_IS_SOCKET (child), NULL);
-  
+
   child_window = g_object_get_data (G_OBJECT (child),
         "egg-tray-child-window");
-  
+
   utf8_string = XInternAtom (GDK_DISPLAY (), "UTF8_STRING", False);
   atom = XInternAtom (GDK_DISPLAY (), "_NET_WM_NAME", False);
-  
+
   gdk_error_trap_push();
 
   result = XGetWindowProperty (GDK_DISPLAY (), *child_window, atom, 0,

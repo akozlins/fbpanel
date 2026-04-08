@@ -374,7 +374,7 @@ ics_propertynotify(icons_priv *ics, XEvent *ev)
         else if (at == XA_WM_HINTS)
         {
             set_icon_maybe(ics, tk);
-        }  
+        }
     }
     RET();
 }
@@ -389,7 +389,7 @@ read_application(icons_priv *ics, xconf *xc)
     wmpix_t *wp = NULL;
     gulong *data;
     int size;
-    
+
     ENTER;
     iname = fname = appname = classname = NULL;
     XCG(xc, "image", &fname, str);
@@ -401,7 +401,7 @@ read_application(icons_priv *ics, xconf *xc)
     DBG("appname=%s classname=%s\n", appname, classname);
     if (!(fname || iname))
         goto error;
-    gp = fb_pixbuf_new(iname, fname, 48, 48, FALSE);  
+    gp = fb_pixbuf_new(iname, fname, 48, 48, FALSE);
     if (gp)
     {
         if ((data = pixbuf2argb(gp, &size)))
@@ -420,7 +420,7 @@ read_application(icons_priv *ics, xconf *xc)
     }
     g_free(fname);
     RET(1);
-  
+
 error:
     g_free(fname);
     RET(0);
@@ -433,12 +433,12 @@ read_dicon(icons_priv *ics, gchar *name)
     GdkPixbuf *gp;
     int size;
     gulong *data;
-    
+
     ENTER;
     fname = expand_tilda(name);
     if (!fname)
         RET(0);
-    gp = gdk_pixbuf_new_from_file(fname, NULL);  
+    gp = gdk_pixbuf_new_from_file(fname, NULL);
     if (gp)
     {
         if ((data = pixbuf2argb(gp, &size)))
@@ -449,7 +449,7 @@ read_dicon(icons_priv *ics, gchar *name)
         }
         g_object_unref(gp);
     }
-    g_free(fname);    
+    g_free(fname);
     RET(1);
 }
 
@@ -461,18 +461,18 @@ ics_parse_config(icons_priv *ics)
     plugin_instance *p = (plugin_instance *) ics;
     int i;
     xconf *pxc;
-    
+
     ENTER;
     def_icon = NULL;
     XCG(p->xc, "defaulticon", &def_icon, str);
-    if (def_icon && !read_dicon(ics, def_icon)) 
+    if (def_icon && !read_dicon(ics, def_icon))
         goto error;
 
     for (i = 0; (pxc = xconf_find(p->xc, "application", i)); i++)
         if (!read_application(ics, pxc))
             goto error;
     RET(1);
-    
+
 error:
     RET(0);
 }
@@ -510,7 +510,7 @@ static void
 icons_destructor(plugin_instance *p)
 {
     icons_priv *ics = (icons_priv *) p;
-    
+
     ENTER;
     g_signal_handlers_disconnect_by_func(G_OBJECT (fbev), do_net_client_list,
         ics);
@@ -532,7 +532,7 @@ static plugin_class class = {
     .description = "Invisible plugin to change window icons",
     .priv_size   = sizeof(icons_priv),
 
-    
+
     .constructor = icons_constructor,
     .destructor  = icons_destructor,
 };

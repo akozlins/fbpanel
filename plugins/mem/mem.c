@@ -105,7 +105,7 @@ mem_usage()
         }
     }
     fclose(fp);
-  
+
     stats.mem.total = mt[MT_MemTotal].val;
     stats.mem.used = mt[MT_MemTotal].val -(mt[MT_MemFree].val +
         mt[MT_Buffers].val + mt[MT_Cached].val + mt[MT_Slab].val);
@@ -116,7 +116,7 @@ mem_usage()
 static void
 mem_usage()
 {
-   
+
 }
 #endif
 
@@ -125,7 +125,7 @@ mem_update(mem_priv *mem)
 {
     gdouble mu, su;
     char str[90];
-    
+
     ENTER;
     mu = su = 0;
     bzero(&stats, sizeof(stats));
@@ -184,7 +184,7 @@ mem_constructor(plugin_instance *p)
         o = GTK_PROGRESS_LEFT_TO_RIGHT;
         w = 0;
         h = 9;
-    }  
+    }
     mem->mem_pb = gtk_progress_bar_new();
     gtk_box_pack_start(GTK_BOX(mem->box), mem->mem_pb, FALSE, FALSE, 0);
     gtk_progress_bar_set_orientation(GTK_PROGRESS_BAR(mem->mem_pb), o);

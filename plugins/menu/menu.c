@@ -18,7 +18,7 @@
 
 xconf *xconf_new_from_systemmenu();
 gboolean systemmenu_changed(time_t btime);
-static void menu_create(plugin_instance *p); 
+static void menu_create(plugin_instance *p);
 static void menu_destroy(menu_priv *m);
 static gboolean check_system_menu(plugin_instance *p);
 
@@ -85,7 +85,7 @@ menu_create_item(xconf *xc, GtkWidget *menu, menu_priv *m)
 {
     gchar *name, *fname, *iname, *action, *cmd;
     GtkWidget *mi;
-    
+
     cmd = name = fname = action = iname = NULL;
     XCG(xc, "name", &name, str);
     mi = gtk_image_menu_item_new_with_label(name ? name : "");
@@ -96,7 +96,7 @@ menu_create_item(xconf *xc, GtkWidget *menu, menu_priv *m)
     if (fname || iname)
     {
         GdkPixbuf *pb;
-        
+
         if ((pb = fb_pixbuf_new(iname, fname, m->icon_size, m->icon_size,
                     FALSE)))
         {
@@ -129,7 +129,7 @@ menu_create_item(xconf *xc, GtkWidget *menu, menu_priv *m)
         /* XXX: implement command API */
 #if 0
         command *tmp;
-        
+
         for (tmp = commands; tmp->name; tmp++)
             if (!g_ascii_strcasecmp(cmd, tmp->name))
             {
@@ -137,9 +137,9 @@ menu_create_item(xconf *xc, GtkWidget *menu, menu_priv *m)
                         (GCallback)run_command, tmp->cmd);
                 goto done;
             }
-#endif        
+#endif
     }
-   
+
 done:
     return mi;
 }
@@ -153,7 +153,7 @@ menu_create_menu(xconf *xc, gboolean ret_menu, menu_priv *m)
     GtkWidget *mi, *menu;
     GSList *w;
     xconf *nxc;
-    
+
     if (!xc)
         return NULL;
     menu = gtk_menu_new ();
@@ -188,16 +188,16 @@ static void
 menu_create(plugin_instance *p)
 {
     menu_priv *m = (menu_priv *) p;
-    
+
     ENTER;
     if (m->menu)
         menu_destroy(m);
     m->xc = menu_expand_xc(p->xc, m);
     m->menu = menu_create_menu(m->xc, TRUE, m);
-    g_signal_connect(G_OBJECT(m->menu), "unmap", 
+    g_signal_connect(G_OBJECT(m->menu), "unmap",
         G_CALLBACK(menu_unmap), p);
     m->btime = time(NULL);
-    if (m->has_system_menu) 
+    if (m->has_system_menu)
         m->tout = g_timeout_add(30000, (GSourceFunc) check_system_menu, p);
     RET();
 }
@@ -250,7 +250,7 @@ my_button_pressed(GtkWidget *widget, GdkEventButton *event, plugin_instance *p)
         gtk_menu_popup(GTK_MENU(m->menu),
             NULL, NULL, (GtkMenuPositionFunc)menu_pos, widget,
             event->button, event->time);
-       
+
     }
     RET(TRUE);
 }
@@ -262,7 +262,7 @@ make_button(plugin_instance *p, xconf *xc)
     int w, h;
     menu_priv *m;
     gchar *fname, *iname;
-    
+
     ENTER;
     m = (menu_priv *) p;
     /* XXX: this code is duplicated in every plugin.
@@ -297,7 +297,7 @@ static gboolean
 rebuild_menu(plugin_instance *p)
 {
     menu_priv *m = (menu_priv *) p;
-    
+
     ENTER;
     if (m->menu && GTK_WIDGET_MAPPED(m->menu))
         RET(TRUE);
@@ -310,7 +310,7 @@ static void
 schedule_rebuild_menu(plugin_instance *p)
 {
     menu_priv *m = (menu_priv *) p;
-    
+
     ENTER;
     if (!m->rtout) {
         DBG("scheduling menu rebuild p=%p\n", p);
@@ -324,11 +324,11 @@ static gboolean
 check_system_menu(plugin_instance *p)
 {
     menu_priv *m = (menu_priv *) p;
-    
+
     ENTER;
-    if (systemmenu_changed(m->btime)) 
+    if (systemmenu_changed(m->btime))
         schedule_rebuild_menu(p);
-    
+
     RET(TRUE);
 }
 

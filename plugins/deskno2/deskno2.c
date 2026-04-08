@@ -19,7 +19,7 @@ typedef struct {
     char      **dnames;         // desktop names
     int         dnames_num;     // number of desktop names
     char      **lnames;         // label names
-    char       *fmt;    
+    char       *fmt;
 } deskno_priv;
 
 static  void
@@ -34,7 +34,7 @@ update_dno(GtkWidget *widget, deskno_priv *dc)
     ENTER;
     dc->dno = fb_ev_current_desktop(fbev);
     gtk_button_set_label(GTK_BUTTON(dc->main), dc->lnames[dc->dno]);
-    
+
     RET();
 }
 
@@ -42,7 +42,7 @@ static  void
 update_all(GtkWidget *widget, deskno_priv *dc)
 {
     int i;
-    
+
     ENTER;
     dc->dnum = fb_ev_number_of_desktops(fbev);
     if (dc->dnames)
@@ -66,7 +66,7 @@ static gboolean
 scroll (GtkWidget *widget, GdkEventScroll *event, deskno_priv *dc)
 {
     int dno;
-    
+
     ENTER;
     dno = dc->dno + ((event->direction == GDK_SCROLL_UP) ? (-1) : (+1));
     if (dno < 0)
@@ -90,16 +90,16 @@ deskno_constructor(plugin_instance *p)
     //gtk_button_set_alignment(GTK_BUTTON(dc->main), 0, 0.5);
     g_signal_connect(G_OBJECT(dc->main), "clicked", G_CALLBACK (clicked), (gpointer) dc);
     g_signal_connect(G_OBJECT(dc->main), "scroll-event", G_CALLBACK(scroll), (gpointer) dc);
-    
+
     update_all(dc->main, dc);
-  
+
     gtk_container_add(GTK_CONTAINER(p->pwid), dc->main);
     gtk_widget_show_all(p->pwid);
-    
+
     g_signal_connect (G_OBJECT (fbev), "current_desktop", G_CALLBACK (update_dno), (gpointer) dc);
     g_signal_connect (G_OBJECT (fbev), "desktop_names", G_CALLBACK (update_all), (gpointer) dc);
     g_signal_connect (G_OBJECT (fbev), "number_of_desktops", G_CALLBACK (update_all), (gpointer) dc);
-    
+
     RET(1);
 }
 
@@ -108,7 +108,7 @@ static void
 deskno_destructor(plugin_instance *p)
 {
     deskno_priv *dc = (deskno_priv *) p;
-    
+
     ENTER;
     /* disconnect ALL handlers matching func and data */
     g_signal_handlers_disconnect_by_func(G_OBJECT(fbev), update_dno, dc);

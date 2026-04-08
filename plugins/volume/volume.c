@@ -1,5 +1,5 @@
 /*
- * OSS volume plugin. Will works with ALSA since it usually 
+ * OSS volume plugin. Will works with ALSA since it usually
  * emulates OSS layer.
  */
 
@@ -27,7 +27,7 @@ static gchar *s_names[] = {
     "stock_volume-mute",
     NULL
 };
-  
+
 typedef struct {
     meter_priv meter;
     int fd, chan;
@@ -116,7 +116,7 @@ volume_create_slider(volume_priv *c)
 {
     GtkWidget *slider, *win;
     GtkWidget *frame;
-    
+
     win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_default_size(GTK_WINDOW(win), 180, 180);
     gtk_window_set_decorated(GTK_WINDOW(win), FALSE);
@@ -131,7 +131,7 @@ volume_create_slider(volume_priv *c)
     gtk_frame_set_shadow_type(GTK_FRAME(frame), GTK_SHADOW_ETCHED_IN);
     gtk_container_add(GTK_CONTAINER(win), frame);
     gtk_container_set_border_width(GTK_CONTAINER(frame), 1);
-    
+
     slider = gtk_vscale_new_with_range(0.0, 100.0, 1.0);
     gtk_widget_set_size_request(slider, 25, 82);
     gtk_scale_set_draw_value(GTK_SCALE(slider), TRUE);
@@ -147,10 +147,10 @@ volume_create_slider(volume_priv *c)
     g_signal_connect(G_OBJECT(slider), "leave-notify-event",
         G_CALLBACK(crossed), (gpointer)c);
     gtk_container_add(GTK_CONTAINER(frame), slider);
-    
+
     c->slider = slider;
     return win;
-}  
+}
 
 static gboolean
 icon_clicked(GtkWidget *widget, GdkEventButton *event, volume_priv *c)
@@ -175,7 +175,7 @@ icon_clicked(GtkWidget *widget, GdkEventButton *event, volume_priv *c)
     }
     if (!(event->type == GDK_BUTTON_PRESS && event->button == 2))
         RET(FALSE);
-    
+
     if (c->muted) {
         volume = c->muted_vol;
     } else {
@@ -192,7 +192,7 @@ static gboolean
 icon_scrolled(GtkWidget *widget, GdkEventScroll *event, volume_priv *c)
 {
     int volume;
-    
+
     ENTER;
     volume = (c->muted) ? c->muted_vol : ((meter_priv *) c)->level;
     volume += 2 * ((event->direction == GDK_SCROLL_UP
@@ -201,8 +201,8 @@ icon_scrolled(GtkWidget *widget, GdkEventScroll *event, volume_priv *c)
         volume = 100;
     if (volume < 0)
         volume = 0;
-    
-    if (c->muted) 
+
+    if (c->muted)
         c->muted_vol = volume;
     else {
         oss_set_volume(c, volume);
@@ -248,7 +248,7 @@ static int
 volume_constructor(plugin_instance *p)
 {
     volume_priv *c;
-    
+
     if (!(k = class_get("meter")))
         RET(0);
     if (!PLUGIN_CLASS(k)->constructor(p))

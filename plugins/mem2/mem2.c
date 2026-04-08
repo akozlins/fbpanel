@@ -2,7 +2,7 @@
  * mem usage plugin to fbpanel
  *
  * Licence: GPLv2
- * 
+ *
  * bercik-rrp@users.sf.net
  */
 
@@ -114,7 +114,7 @@ mem_usage(mem2_priv *c)
 static int
 mem_usage()
 {
-   
+
 }
 #endif
 

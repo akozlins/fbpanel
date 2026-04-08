@@ -35,7 +35,7 @@ toggle_shaded(wincmd_priv *wc, guint32 action)
     int num, i;
     guint32 tmp2, dno;
     net_wm_window_type nwwt;
-    
+
     ENTER;
     win = get_xaproperty (GDK_ROOT_WINDOW(), a_NET_CLIENT_LIST,
         XA_WINDOW, &num);
@@ -69,13 +69,13 @@ toggle_shaded(wincmd_priv *wc, guint32 action)
               a_NET_WM_STATE_SHADED, 0, 0, 0);
         DBG("ok\n");
     }
-    
+
  end:
     XFree(win);
     RET();
 }
 
-/* if all windows are iconified then open all, 
+/* if all windows are iconified then open all,
  * if any are open then iconify 'em */
 static void
 toggle_iconify(wincmd_priv *wc)
@@ -104,20 +104,20 @@ toggle_iconify(wincmd_priv *wc)
 
         get_net_wm_window_type(win[i], &nwwt);
         tmp = (nwwt.dock || nwwt.desktop || nwwt.splash);
-        if (tmp) 
+        if (tmp)
             continue;
 
         get_net_wm_state(win[i], &nws);
-        raise = raise && (nws.hidden || nws.shaded);; 
+        raise = raise && (nws.hidden || nws.shaded);;
         awin[j++] = win[i];
     }
     while (j-- > 0) {
-        if (raise) 
+        if (raise)
             XMapWindow (GDK_DISPLAY(), awin[j]);
         else
             XIconifyWindow(GDK_DISPLAY(), awin[j], DefaultScreen(GDK_DISPLAY()));
     }
-    
+
     g_free(awin);
  end:
     XFree(win);
@@ -142,7 +142,7 @@ clicked (GtkWidget *widget, GdkEventButton *event, gpointer data)
     } else {
         DBG("wincmd: unsupported command\n");
     }
-   
+
     RET(FALSE);
 }
 
@@ -178,7 +178,7 @@ wincmd_constructor(plugin_instance *p)
     XCG(p->xc, "Image", &fname, str);
     XCG(p->xc, "tooltip", &tooltip, str);
     fname = expand_tilda(fname);
-    
+
     if (p->panel->orientation == GTK_ORIENTATION_HORIZONTAL) {
         w = -1;
         h = p->panel->max_elem_height;
@@ -190,15 +190,15 @@ wincmd_constructor(plugin_instance *p)
     gtk_container_set_border_width(GTK_CONTAINER(button), 0);
     g_signal_connect(G_OBJECT(button), "button_press_event",
           G_CALLBACK(clicked), (gpointer)wc);
-  
+
     gtk_widget_show(button);
     gtk_container_add(GTK_CONTAINER(p->pwid), button);
-    if (p->panel->transparent) 
+    if (p->panel->transparent)
         gtk_bgbox_set_background(button, BG_INHERIT,
             p->panel->tintcolor, p->panel->alpha);
-    
+
     g_free(fname);
-    if (tooltip) 
+    if (tooltip)
         gtk_widget_set_tooltip_markup(button, tooltip);
 
     RET(1);
@@ -212,7 +212,7 @@ static plugin_class class = {
     .version     = "1.0",
     .description = "Show Desktop button",
     .priv_size   = sizeof(wincmd_priv),
-    
+
 
     .constructor = wincmd_constructor,
     .destructor = wincmd_destructor,

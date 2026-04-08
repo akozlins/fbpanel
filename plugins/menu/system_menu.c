@@ -323,7 +323,7 @@ retry:
             goto retry;
         }
     }
-    
+
     /* Sort  */
     xc->sons = g_slist_sort(xc->sons, (GCompareFunc) xconf_cmp_names);
     for (w = xc->sons; w; w = g_slist_next(w))
@@ -331,8 +331,8 @@ retry:
         tmp = w->data;
         tmp->sons = g_slist_sort(tmp->sons, (GCompareFunc) xconf_cmp_names);
     }
-    
+
     g_hash_table_destroy(ht);
-    
+
     return xc;
 }
