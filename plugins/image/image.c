@@ -1,8 +1,5 @@
-#include <stdlib.h>
+//
 
-#include <gdk-pixbuf/gdk-pixbuf.h>
-
-#include "panel.h"
 #include "misc.h"
 #include "plugin.h"
 

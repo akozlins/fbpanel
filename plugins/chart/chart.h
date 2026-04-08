@@ -1,10 +1,7 @@
 #ifndef CHART_H
 #define CHART_H
 
-
 #include "plugin.h"
-#include "panel.h"
-
 
 /* chart.h */
 typedef struct {

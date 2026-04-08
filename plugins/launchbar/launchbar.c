@@ -1,22 +1,10 @@
+//
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <unistd.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <signal.h>
-#include <errno.h>
-
-
-#include <gdk-pixbuf/gdk-pixbuf.h>
-
-#include "panel.h"
+#include "gtkbar.h"
+#include "gtkbgbox.h"
 #include "misc.h"
 #include "plugin.h"
-#include "gtkbgbox.h"
 #include "run.h"
-#include "gtkbar.h"
 
 //#define DEBUGPRN
 #include "dbg.h"

@@ -9,6 +9,7 @@ set(DATADIR "${CMAKE_INSTALL_PREFIX}/share/fbpanel")
 
 add_subdirectory(data)
 add_subdirectory(exec)
+add_definitions(-DGTK_DISABLE_SINGLE_INCLUDES)
 add_subdirectory(panel)
 add_subdirectory(plugins)
 add_subdirectory(po)

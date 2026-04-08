@@ -21,7 +21,7 @@
 #ifndef __EGG_TRAY_MANAGER_H__
 #define __EGG_TRAY_MANAGER_H__
 
-#include <gtk/gtkwidget.h>
+#include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 
 G_BEGIN_DECLS

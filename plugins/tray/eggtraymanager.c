@@ -17,16 +17,14 @@
  * Boston, MA 02111-1307, USA.
  */
 
-#include <string.h>
-#include <gdk/gdkx.h>
-#include <gtk/gtkinvisible.h>
-#include <gtk/gtksocket.h>
-#include <gtk/gtkwindow.h>
 #include "eggtraymanager.h"
+
 #include "eggmarshalers.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
+
 /* Signals */
 enum
 {

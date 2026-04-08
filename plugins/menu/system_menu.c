@@ -1,15 +1,12 @@
-
-
-#include <glib.h>
-#include <glib/gstdio.h>
-#include <string.h>
-#include <time.h>
+//
 
 #include "panel.h"
-#include "xconf.h"
+
+#include <glib/gstdio.h>
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 static const char desktop_ent[] = "Desktop Entry";
 static const gchar app_dir_name[] = "applications";

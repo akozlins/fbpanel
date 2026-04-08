@@ -1,5 +1,10 @@
+//
+
 #include "run.h"
+
+//#define DEBUGPRN
 #include "dbg.h"
+
 
 void
 run_app(gchar *cmd)

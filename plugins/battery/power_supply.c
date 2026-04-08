@@ -1,10 +1,8 @@
 // Time-stamp: < power_supply.c (2015-12-04 19:01) >
 
-#include <string.h>
-#include <glib-2.0/glib.h>
-#include <glib-2.0/glib/gprintf.h>
-
 #include "power_supply.h"
+
+#include <glib-2.0/glib/gprintf.h>
 
 #define DEBUG 0
 

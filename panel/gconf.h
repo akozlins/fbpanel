@@ -2,7 +2,6 @@
 #ifndef _GCONF_H_
 #define _GCONF_H_
 
-#include <gtk/gtk.h>
 #include "panel.h"
 
 typedef struct

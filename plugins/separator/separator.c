@@ -1,9 +1,6 @@
+//
 
-
-#include "panel.h"
-#include "misc.h"
 #include "plugin.h"
-
 
 //#define DEBUGPRN
 #include "dbg.h"

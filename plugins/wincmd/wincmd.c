@@ -1,11 +1,10 @@
-#include <stdlib.h>
+//
 
-#include <gdk-pixbuf/gdk-pixbuf.h>
-
-#include "panel.h"
+#include "gtkbgbox.h"
 #include "misc.h"
 #include "plugin.h"
-#include "gtkbgbox.h"
+
+
 //#define DEBUGPRN
 #include "dbg.h"
 

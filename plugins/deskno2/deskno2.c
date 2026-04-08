@@ -1,15 +1,11 @@
 /* Display workspace number, by cmeury@users.sf.net */
 
-#include <sys/types.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-#include "panel.h"
 #include "misc.h"
 #include "plugin.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 typedef struct {
     plugin_instance plugin;

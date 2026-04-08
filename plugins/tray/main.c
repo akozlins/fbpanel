@@ -1,19 +1,9 @@
-#include <stdlib.h>
-#include <unistd.h>
-#include <string.h>
-
-#include <gdk-pixbuf/gdk-pixbuf.h>
-
-#include "panel.h"
-#include "misc.h"
-#include "plugin.h"
-#include "bg.h"
-#include "gtkbgbox.h"
-#include "gtkbar.h"
+//
 
 #include "eggtraymanager.h"
 #include "fixedtip.h"
-
+#include "gtkbar.h"
+#include "plugin.h"
 
 //#define DEBUGPRN
 #include "dbg.h"

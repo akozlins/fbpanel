@@ -1,20 +1,16 @@
 #ifndef PANEL_H
 #define PANEL_H
 
-
-#include <X11/Xlib.h>
-#include <gtk/gtk.h>
-#include <gdk/gdk.h>
-
-#include <libintl.h>
-#define _(String) gettext(String)
-#define c_(String) String
-
 #include "config.h"
 
 #include "bg.h"
 #include "ev.h"
 #include "xconf.h"
+
+#include <libintl.h>
+#define _(String) gettext(String)
+#define c_(String) String
+
 
 enum { ALIGN_CENTER, ALIGN_LEFT, ALIGN_RIGHT  };
 enum { EDGE_BOTTOM, EDGE_LEFT, EDGE_RIGHT, EDGE_TOP };

@@ -1,10 +1,9 @@
-#include <stdlib.h>
-#include <strings.h>
-#include <stdio.h>
-#include <ctype.h>
+//
 
-#include "xconf.h"
 #include "panel.h"
+#include "xconf.h"
+
+#include <ctype.h>
 
 //#define DEBUGPRN
 #include "dbg.h"

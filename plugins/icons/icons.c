@@ -1,25 +1,11 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+//
 
-#include <X11/Xlib.h>
-#include <X11/Xutil.h>
-//#include <X11/xpm.h>
-
-#include <gdk-pixbuf/gdk-pixbuf.h>
-#include <gdk-pixbuf-xlib/gdk-pixbuf-xlib.h>
-#include <gdk/gdk.h>
-
-
-
-#include "panel.h"
 #include "misc.h"
 #include "plugin.h"
 
-
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 typedef struct wmpix_t {
     struct wmpix_t *next;

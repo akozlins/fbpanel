@@ -1,9 +1,10 @@
+//
 
 #include "gconf.h"
-#include "panel.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 static GtkWidget *dialog;
 static GtkWidget *width_spin, *width_opt;

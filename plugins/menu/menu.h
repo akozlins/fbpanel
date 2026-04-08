@@ -3,7 +3,6 @@
 
 
 #include "plugin.h"
-#include "panel.h"
 
 #define MENU_DEFAULT_ICON_SIZE 22
 

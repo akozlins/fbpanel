@@ -1,10 +1,10 @@
-
+//
 
 #include "gconf.h"
-#include "panel.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 enum
 {

@@ -3,8 +3,8 @@
  * emulates OSS layer.
  */
 
-#include "misc.h"
 #include "../meter/meter.h"
+
 #include <sys/ioctl.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -15,6 +15,7 @@
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 static gchar *names[] = {
     "stock_volume-min",

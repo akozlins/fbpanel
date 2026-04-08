@@ -1,15 +1,11 @@
+//
 
-#include "misc.h"
-#include "run.h"
 #include "../menu/menu.h"
-#include <stdlib.h>
-#include <string.h>
-#include <sys/types.h>
-#include <signal.h>
-
+#include "run.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 typedef struct {
     menu_priv chart;

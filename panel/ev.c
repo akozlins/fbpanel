@@ -24,19 +24,11 @@
  *      Mark McLoughlin <mark@skynet.ie>
  */
 
-#include <glib.h>
-#include <glib-object.h>
-#include <gdk/gdk.h>
-#include <gdk/gdkx.h>
-#include <X11/Xlib.h>
-#include <X11/Xatom.h>
-
 #include "ev.h"
 #include "misc.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
-
 
 
 struct _FbEvClass {

@@ -24,19 +24,15 @@
  * GTK+ at ftp://ftp.gtk.org/pub/gtk/.
  */
 
-#include <string.h>
 #include "gtkbgbox.h"
-#include "bg.h"
-#include <gdk/gdk.h>
-#include <gdk/gdkx.h>
-#include <gdk/gdkpixmap.h>
-#include <gdk/gdkprivate.h>
-#include <glib.h>
-#include <glib-object.h>
 
+#include "bg.h"
+
+#include <gdk/gdkprivate.h>
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 typedef struct {
     GdkPixmap *pixmap;

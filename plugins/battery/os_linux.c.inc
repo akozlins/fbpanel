@@ -1,7 +1,12 @@
-#include <string.h>
-#include <ctype.h>
+//
 
 #include "power_supply.h"
+
+#include <ctype.h>
+
+//#define DEBUGPRN
+#include "dbg.h"
+
 
 #define LEN 100
 #define PROC_ACPI "/proc/acpi/battery/"

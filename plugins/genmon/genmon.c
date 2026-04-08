@@ -12,17 +12,11 @@
  * GNU General Public License for more details.
  */
 
-#include <sys/types.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include "panel.h"
-#include "misc.h"
 #include "plugin.h"
 
-//#define DEBUG
+//#define DEBUGPRN
 #include "dbg.h"
+
 
 #define FMT "<span size='%s' foreground='%s'>%s</span>"
 

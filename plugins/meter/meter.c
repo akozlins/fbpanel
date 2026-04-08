@@ -1,11 +1,11 @@
+//
 
-#include "plugin.h"
-#include "panel.h"
 #include "meter.h"
-
 
 //#define DEBUGPRN
 #include "dbg.h"
+
+
 float roundf(float x);
 
 /* level - per cent level from 0 to 100 */

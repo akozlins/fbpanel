@@ -7,11 +7,10 @@
  */
 
 #include "../chart/chart.h"
-#include <stdlib.h>
-#include <string.h>
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 #define CHECK_PERIOD   2 /* second */
 

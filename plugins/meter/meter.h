@@ -2,7 +2,6 @@
 #define meter_H
 
 #include "plugin.h"
-#include "panel.h"
 
 typedef struct {
     plugin_instance plugin;

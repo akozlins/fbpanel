@@ -32,9 +32,8 @@
  *        a GdkScreen argument.
  */
 
-#include <glib.h>
-#include <glib-object.h>
 #include <gtk/gtk.h>
+#include <X11/Xlib.h>
 
 #define FB_TYPE_EV         (fb_ev_get_type ())
 #define FB_EV(o)           (G_TYPE_CHECK_INSTANCE_CAST ((o),      \

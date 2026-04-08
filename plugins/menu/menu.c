@@ -1,20 +1,14 @@
-#include <stdlib.h>
-#include <string.h>
+//
 
-#include <gdk-pixbuf/gdk-pixbuf.h>
-#include <glib.h>
-#include <glib/gstdio.h>
-
-#include "panel.h"
+#include "gtkbgbox.h"
+#include "menu.h"
 #include "misc.h"
 #include "plugin.h"
-#include "bg.h"
-#include "gtkbgbox.h"
 #include "run.h"
-#include "menu.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 xconf *xconf_new_from_systemmenu();
 gboolean systemmenu_changed(time_t btime);

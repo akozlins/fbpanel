@@ -1,13 +1,12 @@
 #ifndef MISC_H
 #define MISC_H
 
-#include <X11/Xatom.h>
-#include <gtk/gtk.h>
-#include <gdk/gdk.h>
-#include <gdk/gdkx.h>
-#include <stdio.h>
-
 #include "panel.h"
+
+#include <gtk/gtk.h>
+#include <gdk/gdkx.h>
+#include <X11/Xatom.h>
+
 
 int str2num(xconf_enum *p, gchar *str, int defval);
 gchar *num2str(xconf_enum *p, int num, gchar *defval);

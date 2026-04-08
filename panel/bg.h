@@ -32,8 +32,6 @@
  *        a GdkScreen argument.
  */
 
-#include <glib.h>
-#include <glib-object.h>
 #include <gtk/gtk.h>
 #include <X11/Xlib.h>
 

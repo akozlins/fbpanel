@@ -1,24 +1,13 @@
+//
 
-
-#include <X11/Xatom.h>
-#include <X11/cursorfont.h>
-
-#include <gtk/gtk.h>
-#include <gdk/gdk.h>
-#include <gdk/gdkx.h>
-#include <ctype.h>
-#include <stdlib.h>
-#include <string.h>
-#include <stdio.h>
-
-#include <glib.h>
-#include <glib/gprintf.h>
-
-#include "misc.h"
 #include "gtkbgbox.h"
+#include "misc.h"
+
+#include <glib/gprintf.h>
 
 //#define DEBUGPRN
 #include "dbg.h"
+
 
 extern panel *the_panel;
 

@@ -19,23 +19,13 @@
  * along with sawfish; see the file COPYING.   If not, write to
  * the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
  */
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include <signal.h>
 
-
-#include <gdk-pixbuf/gdk-pixbuf.h>
-
-#include "panel.h"
+#include "gtkbgbox.h"
 #include "misc.h"
 #include "plugin.h"
-#include "gtkbgbox.h"
 
 //#define DEBUGPRN
 #include "dbg.h"
-
 
 
 /* managed window: all related info that wm holds about its managed windows */

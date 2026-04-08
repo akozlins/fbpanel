@@ -21,17 +21,7 @@
 /*A little bug fixed by Mykola <mykola@2ka.mipt.ru>:) */
 
 
-#include <string.h>
-#include <sys/time.h>
-#include <time.h>
-#include <sys/sysinfo.h>
-#include <stdlib.h>
-
-#include "plugin.h"
-#include "panel.h"
-#include "gtkbgbox.h"
 #include "chart.h"
-
 
 //#define DEBUGPRN
 #include "dbg.h"

@@ -27,10 +27,7 @@
 #ifndef __GTK_BGBOX_H__
 #define __GTK_BGBOX_H__
 
-
-#include <gdk/gdk.h>
-#include <gtk/gtkbin.h>
-#include "bg.h"
+#include <gtk/gtk.h>
 
 #ifdef __cplusplus
 extern "C" {

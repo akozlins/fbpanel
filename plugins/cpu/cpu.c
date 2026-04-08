@@ -7,18 +7,18 @@
  * and was extended by Eygene Ryabinkin <rea-fbsd@codelabs.ru>
  */
 
-#include <string.h>
-#include "misc.h"
 #include "../chart/chart.h"
 
-//#define DEBUGPRN
-#include "dbg.h"
 #if defined(__FreeBSD__)
 #include <sys/types.h>
 #include <sys/time.h>
 #include <sys/resource.h>
 #include <sys/sysctl.h>
 #endif
+
+//#define DEBUGPRN
+#include "dbg.h"
+
 
 struct cpu_stat {
     gulong u, n, s, i, w; // user, nice, system, idle, wait

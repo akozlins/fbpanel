@@ -1,32 +1,20 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
+//
 
-#include <X11/Xlib.h>
-#include <X11/Xutil.h>
-//#include <X11/xpm.h>
-
-#include <gdk-pixbuf/gdk-pixbuf.h>
-#include <gdk-pixbuf-xlib/gdk-pixbuf-xlib.h>
-#include <gdk/gdk.h>
-
-
-
-#include "panel.h"
-#include "misc.h"
 #include "plugin.h"
+
+#include "misc.h"
 #include "../data/images/default.xpm"
 #include "gtkbar.h"
+
+//#define DEBUGPRN
+#include "dbg.h"
+
 
 /*
  * 2006.09.10 modified by Hong Jen Yee (PCMan) pcman.tw (AT) gmail.com
  * Following features are added:
  * 1. Add XUrgencyHint support. (Flashing task bar buttons, can be disabled)
  */
-
-//#define DEBUGPRN
-#include "dbg.h"
 
 struct _taskbar;
 typedef struct _task{

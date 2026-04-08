@@ -29,6 +29,7 @@
 //#define DEBUGPRN
 #include "dbg.h"
 
+
 #define MAX_CHILD_SIZE 150
 
 static void gtk_bar_class_init    (GtkBarClass   *klass);

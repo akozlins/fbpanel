@@ -1,20 +1,16 @@
+//
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <errno.h>
-#include <locale.h>
-#include <string.h>
-#include <signal.h>
-#include <time.h>
-
-#include "plugin.h"
 #include "panel.h"
-#include "misc.h"
+
 #include "bg.h"
 #include "gtkbgbox.h"
+#include "misc.h"
+#include "plugin.h"
+
+#include <locale.h>
+
+//#define DEBUGPRN
+#include "dbg.h"
 
 
 static gchar version[] = PROJECT_VERSION;
@@ -28,9 +24,6 @@ guint hpid; // hide panel thread id
 FbEv *fbev;
 gint force_quit = 0;
 int config;
-
-//#define DEBUGPRN
-#include "dbg.h"
 
 /** verbosity level of dbg and log functions */
 int log_level = LOG_WARN;
