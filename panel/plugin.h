@@ -12,8 +12,8 @@ typedef struct {
     int count;
     GModule *gmodule;
 
-    int dynamic : 1;
-    int invisible : 1;
+    int dynamic;
+    int invisible;
     /* these fields are pointers to the data within loaded dll */
     char *type;
     char *name;
