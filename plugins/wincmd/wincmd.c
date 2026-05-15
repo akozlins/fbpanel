@@ -171,8 +171,8 @@ wincmd_constructor(plugin_instance *p)
     tooltip = fname = iname = NULL;
     wc->button1 = WC_ICONIFY;
     wc->button2 = WC_SHADE;
-    XCG(p->xc, "Button1", &wc->button1, enum, wincmd_enum);
-    XCG(p->xc, "Button2", &wc->button2, enum, wincmd_enum);
+    XCG1(p->xc, "Button1", &wc->button1, enum, wincmd_enum);
+    XCG1(p->xc, "Button2", &wc->button2, enum, wincmd_enum);
     XCG(p->xc, "Icon", &iname, str);
     XCG(p->xc, "Image", &fname, str);
     XCG(p->xc, "tooltip", &tooltip, str);

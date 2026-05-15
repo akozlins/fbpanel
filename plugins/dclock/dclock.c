@@ -285,8 +285,8 @@ dclock_constructor(plugin_instance *p)
     color_str = NULL;
     XCG(p->xc, "TooltipFmt", &dc->tfmt, str);
     XCG(p->xc, "ClockFmt", &dc->cfmt, str);
-    XCG(p->xc, "ShowSeconds", &dc->show_seconds, enum, bool_enum);
-    XCG(p->xc, "HoursView", &dc->hours_view, enum, hours_view_enum);
+    XCG1(p->xc, "ShowSeconds", &dc->show_seconds, enum, bool_enum);
+    XCG1(p->xc, "HoursView", &dc->hours_view, enum, hours_view_enum);
     XCG(p->xc, "Action", &dc->action, str);
     XCG(p->xc, "Color", &color_str, str);
     if (dc->cfmt)

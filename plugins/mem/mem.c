@@ -160,7 +160,7 @@ mem_constructor(plugin_instance *p)
 
     ENTER;
     mem = (mem_priv *) p;
-    XCG(p->xc, "ShowSwap", &mem->show_swap, enum, bool_enum);
+    XCG1(p->xc, "ShowSwap", &mem->show_swap, enum, bool_enum);
     mem->box = p->panel->my_box_new(FALSE, 0);
     gtk_container_set_border_width (GTK_CONTAINER (mem->box), 0);
 

@@ -1462,14 +1462,14 @@ taskbar_constructor(plugin_instance *p)
     tb->use_mouse_wheel   = 1;
     tb->use_urgency_hint  = 1;
 
-    XCG(xc, "tooltips", &tb->tooltips, enum, bool_enum);
-    XCG(xc, "iconsonly", &tb->icons_only, enum, bool_enum);
-    XCG(xc, "acceptskippager", &tb->accept_skip_pager, enum, bool_enum);
-    XCG(xc, "showiconified", &tb->show_iconified, enum, bool_enum);
-    XCG(xc, "showalldesks", &tb->show_all_desks, enum, bool_enum);
-    XCG(xc, "showmapped", &tb->show_mapped, enum, bool_enum);
-    XCG(xc, "usemousewheel", &tb->use_mouse_wheel, enum, bool_enum);
-    XCG(xc, "useurgencyhint", &tb->use_urgency_hint, enum, bool_enum);
+    XCG1(xc, "tooltips", &tb->tooltips, enum, bool_enum);
+    XCG1(xc, "iconsonly", &tb->icons_only, enum, bool_enum);
+    XCG1(xc, "acceptskippager", &tb->accept_skip_pager, enum, bool_enum);
+    XCG1(xc, "showiconified", &tb->show_iconified, enum, bool_enum);
+    XCG1(xc, "showalldesks", &tb->show_all_desks, enum, bool_enum);
+    XCG1(xc, "showmapped", &tb->show_mapped, enum, bool_enum);
+    XCG1(xc, "usemousewheel", &tb->use_mouse_wheel, enum, bool_enum);
+    XCG1(xc, "useurgencyhint", &tb->use_urgency_hint, enum, bool_enum);
     XCG(xc, "maxtaskwidth", &tb->task_width_max, int);
 
     /* FIXME: until per-plugin elem height limit is ready, lets

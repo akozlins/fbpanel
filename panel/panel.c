@@ -660,33 +660,33 @@ panel_parse_global(xconf *xc)
 
     /* Read config */
     /* geometry */
-    XCG(xc, "edge", &p->edge, enum, edge_enum);
+    XCG1(xc, "edge", &p->edge, enum, edge_enum);
     // migrate from 'allign' to 'align'
     if(!xconf_find(xc, "align", 0)) {
         // if new conf is not found, then find old conf and rename it
         xconf* align = xconf_find(xc, "allign", 0);
         if(align) strcpy(align->name, "align");
     }
-    XCG(xc, "align", &p->align, enum, align_enum);
-    XCG(xc, "widthtype", &p->widthtype, enum, widthtype_enum);
-    XCG(xc, "heighttype", &p->heighttype, enum, heighttype_enum);
+    XCG1(xc, "align", &p->align, enum, align_enum);
+    XCG1(xc, "widthtype", &p->widthtype, enum, widthtype_enum);
+    XCG1(xc, "heighttype", &p->heighttype, enum, heighttype_enum);
     XCG(xc, "width", &p->width, int);
     XCG(xc, "height", &p->height, int);
     XCG(xc, "xmargin", &p->xmargin, int);
     XCG(xc, "ymargin", &p->ymargin, int);
 
     /* properties */
-    XCG(xc, "setdocktype", &p->setdocktype, enum, bool_enum);
-    XCG(xc, "setpartialstrut", &p->setstrut, enum, bool_enum);
-    XCG(xc, "autohide", &p->autohide, enum, bool_enum);
+    XCG1(xc, "setdocktype", &p->setdocktype, enum, bool_enum);
+    XCG1(xc, "setpartialstrut", &p->setstrut, enum, bool_enum);
+    XCG1(xc, "autohide", &p->autohide, enum, bool_enum);
     XCG(xc, "heightwhenhidden", &p->height_when_hidden, int);
-    XCG(xc, "setlayer", &p->setlayer, enum, bool_enum);
-    XCG(xc, "layer", &p->layer, enum, layer_enum);
+    XCG1(xc, "setlayer", &p->setlayer, enum, bool_enum);
+    XCG1(xc, "layer", &p->layer, enum, layer_enum);
 
     /* effects */
-    XCG(xc, "roundcorners", &p->round_corners, enum, bool_enum);
+    XCG1(xc, "roundcorners", &p->round_corners, enum, bool_enum);
     XCG(xc, "roundcornersradius", &p->round_corners_radius, int);
-    XCG(xc, "transparent", &p->transparent, enum, bool_enum);
+    XCG1(xc, "transparent", &p->transparent, enum, bool_enum);
     XCG(xc, "alpha", &p->alpha, int);
     XCG(xc, "tintcolor", &p->tintcolor_name, str);
     XCG(xc, "maxelemheight", &p->max_elem_height, int);
@@ -743,7 +743,7 @@ panel_parse_plugin(xconf *xc)
         return;
     }
     plug->panel = p;
-    XCG(xc, "expand", &plug->expand, enum, bool_enum);
+    XCG1(xc, "expand", &plug->expand, enum, bool_enum);
     XCG(xc, "padding", &plug->padding, int);
     XCG(xc, "border", &plug->border, int);
     plug->xc = xconf_find(xc, "config", 0);

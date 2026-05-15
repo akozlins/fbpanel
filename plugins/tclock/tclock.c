@@ -135,8 +135,8 @@ tclock_constructor(plugin_instance *p)
     XCG(p->xc, "TooltipFmt", &dc->tfmt, str);
     XCG(p->xc, "ClockFmt", &dc->cfmt, str);
     XCG(p->xc, "Action", &dc->action, str);
-    XCG(p->xc, "ShowCalendar", &dc->show_calendar, enum, bool_enum);
-    XCG(p->xc, "ShowTooltip", &dc->show_tooltip, enum, bool_enum);
+    XCG1(p->xc, "ShowCalendar", &dc->show_calendar, enum, bool_enum);
+    XCG1(p->xc, "ShowTooltip", &dc->show_tooltip, enum, bool_enum);
 
     dc->main = gtk_event_box_new();
     gtk_event_box_set_visible_window(GTK_EVENT_BOX(dc->main), FALSE);

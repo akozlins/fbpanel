@@ -770,7 +770,7 @@ pager_constructor(plugin_instance *plug)
     pg->wallpaper = 1;
     //pg->scaley = (gfloat)pg->dh / (gfloat)gdk_screen_height();
     //pg->scalex = (gfloat)pg->dw / (gfloat)gdk_screen_width();
-    XCG(plug->xc, "showwallpaper", &pg->wallpaper, enum, bool_enum);
+    XCG1(plug->xc, "showwallpaper", &pg->wallpaper, enum, bool_enum);
     if (pg->wallpaper) {
         pg->fbbg = fb_bg_get_for_display();
         DBG("get fbbg %p\n", pg->fbbg);

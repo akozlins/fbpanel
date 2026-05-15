@@ -34,11 +34,11 @@ effects_changed(gconf_block *b)
     int i;
 
     ENTER;
-    XCG(b->data, "transparent", &i, enum, bool_enum);
+    XCG1(b->data, "transparent", &i, enum, bool_enum);
     gtk_widget_set_sensitive(color_block->main, i);
-    XCG(b->data, "roundcorners", &i, enum, bool_enum);
+    XCG1(b->data, "roundcorners", &i, enum, bool_enum);
     gtk_widget_set_sensitive(corner_block->main, i);
-    XCG(b->data, "autohide", &i, enum, bool_enum);
+    XCG1(b->data, "autohide", &i, enum, bool_enum);
     gtk_widget_set_sensitive(ah_block->main, i);
 
     RET();
@@ -121,7 +121,7 @@ prop_changed(gconf_block *b)
     int i = 0;
 
     ENTER;
-    XCG(b->data, "setlayer", &i, enum, bool_enum);
+    XCG1(b->data, "setlayer", &i, enum, bool_enum);
     gtk_widget_set_sensitive(layer_block->main, i);
     RET();
 }
@@ -189,7 +189,7 @@ geom_changed(gconf_block *b)
     if (i == WIDTH_PERCENT)
         gtk_spin_button_set_range(GTK_SPIN_BUTTON(width_spin), 0, 100);
     else if (i == WIDTH_PIXEL) {
-        XCG(b->data, "edge", &j, enum, edge_enum);
+        XCG1(b->data, "edge", &j, enum, edge_enum);
         gtk_spin_button_set_range(GTK_SPIN_BUTTON(width_spin), 0,
             (j == EDGE_RIGHT || j == EDGE_LEFT)
             ? gdk_screen_height() : gdk_screen_width());
